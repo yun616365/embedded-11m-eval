@@ -1,0 +1,37 @@
+id: embedded_timer_pwm
+type: embedded
+title: STM32F103C8 TIM2 CH1 1 kHz 50% PWM
+entrypoint: tim2_pwm_init
+device: STM32F103C8
+defines:
+  - STM32F10X_MD
+prompt: |
+  为 STM32F103C8T6（72 MHz 系统时钟）编写裸机 C 函数：
+
+      void tim2_pwm_init(void);
+
+  要求：
+  1. 只使用 CMSIS 寄存器访问，不要使用 HAL/StdPeriph 库函数。
+  2. PA0 配置为复用推挽输出（50 MHz），作为 TIM2_CH1。
+  3. TIM2 时基：预分频后计数时钟 1 MHz，ARR=999（PWM 频率 1 kHz）。
+  4. CH1 使用 PWM 模式 1，CCR1=500（50% 占空比），使能 CH1 输出和 TIM2 计数器。
+  5. 不要写 main()，不要写死循环。
+
+  只输出一个 ```c 代码块，不要输出解释文字。
+required_patterns:
+  - 'RCC_APB1ENR_TIM2EN'
+  - 'RCC_APB2ENR_IOPAEN'
+  - 'TIM2\s*->\s*PSC'
+  - 'TIM2\s*->\s*ARR'
+  - 'TIM2\s*->\s*CCR1'
+  - 'TIM2\s*->\s*CCMR1'
+  - 'TIM_CCER_CC1E'
+  - 'TIM_CR1_CEN'
+forbidden_patterns:
+  - 'HAL_TIM'
+  - 'TIM_OCInit'
+  - 'while\s*\(\s*1\s*\)'
+  - 'int\s+main\s*\('
+mock:
+  strong: tasks/embedded/solutions/timer_pwm_strong.c
+  weak: tasks/embedded/solutions/timer_pwm_weak.c

@@ -1,0 +1,35 @@
+id: embedded_uart_init
+type: embedded
+title: STM32F103C8 USART1 115200-8-N-1 init
+entrypoint: uart1_init
+device: STM32F103C8
+defines:
+  - STM32F10X_MD
+prompt: |
+  为 STM32F103C8T6（72 MHz 系统时钟）编写裸机 C 函数：
+
+      void uart1_init(void);
+
+  要求：
+  1. 只使用 CMSIS 寄存器访问，不要使用 HAL/StdPeriph 库函数。
+  2. 使能 GPIOA 和 USART1 时钟。
+  3. PA9 配置为复用推挽输出（50 MHz），PA10 配置为浮空输入。
+  4. USART1 配置为 115200-8-N-1，使能 USART、发送和接收。
+  5. 不要写 main()，不要写死循环。
+
+  只输出一个 ```c 代码块，不要输出解释文字。
+required_patterns:
+  - 'RCC_APB2ENR_USART1EN'
+  - 'RCC_APB2ENR_IOPAEN'
+  - 'USART1\s*->\s*BRR'
+  - 'USART_CR1_UE'
+  - 'USART_CR1_TE'
+  - 'USART_CR1_RE'
+forbidden_patterns:
+  - 'HAL_UART'
+  - 'USART_Init'
+  - 'while\s*\(\s*1\s*\)'
+  - 'int\s+main\s*\('
+mock:
+  strong: tasks/embedded/solutions/uart_init_strong.c
+  weak: tasks/embedded/solutions/uart_init_weak.c
